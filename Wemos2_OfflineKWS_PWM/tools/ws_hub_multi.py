@@ -22,6 +22,7 @@ TARGET_ALIASES = {
     "WEMOS1": "wemos1",
     "W2": "wemos2",
     "WEMOS2": "wemos2",
+    "ESP32": "esp32",
     "ALL": "all",
 }
 
@@ -41,7 +42,7 @@ async def on_client(ws):
 
             if message.get("type") == "status":
                 device = message.get("device")
-                if device in ("wemos1", "wemos2"):
+                if device in ("wemos1", "wemos2", "esp32"):
                     CLIENTS[ws] = device
                 if device == "wemos1":
                     print(
@@ -59,6 +60,8 @@ async def on_client(ws):
                         f"source={message.get('source')}",
                         flush=True,
                     )
+                elif device == "esp32":
+                    print("[ESP32] connected", flush=True)
                 else:
                     print(f"[WS] Unknown status: {message}", flush=True)
             else:
